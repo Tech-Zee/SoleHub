@@ -1,65 +1,99 @@
-.sideContainer{
+
+.sideContainer {
     width: 20%;
     height: 100%;
-    background: rgba(255, 255, 255, 0.6);
-    backdrop-filter: blur(12px);
-    padding: 10px;
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    padding: 18px;
     position: fixed;
-    color: #111827;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    overflow: scroll;
+    color: #30251F;
+    box-shadow: 4px 0 24px rgba(48, 37, 31, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 0 18px 18px 0;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #d8c8bb transparent;
 }
-h2{
-    font-size: 20px;
-    margin-bottom: 20px;
-    margin-top: 20px;
+
+/* Sidebar headings */
+.sideContainer h2 {
+    font-size: 19px;
+    font-weight: 600;
+    color: #30251F;
+    margin-bottom: 18px;
+    margin-top: 24px;
+    letter-spacing: -0.3px;
 }
-.sideText{
-    margin-top: 50px;
-    font-size: 18px;
+
+/* Sidebar introductory text */
+.sideText {
+    margin-top: 35px;
+    font-size: 16px;
     line-height: 1.8;
+    color: #76665C;
 }
-button{
+
+/* General sidebar buttons */
+.sideContainer button {
     background-color: transparent;
     border: none;
     outline: none;
-    transition: color 0.3s ease;
-    color: #374151;
+    transition: color 0.3s ease, background 0.3s ease;
+    color: #66564D;
     line-height: 2;
+    cursor: pointer;
+    font-size: 14px;
 }
-button:hover{
-    color: var(--accent-color);
+
+.sideContainer button:hover {
+    color: #EC600F;
 }
-input[type="range"]{
+
+/* Price range slider */
+.sideContainer input[type="range"] {
     width: 100%;
     background: transparent;
     appearance: none;
+    -webkit-appearance: none;
     cursor: pointer;
-    color: #6b7280;
-
+    margin: 12px 0;
 }
-input[type="range"]::-webkit-slider-runnable-track{
-    height: 4px;
-    background: #6b7280;;
+
+.sideContainer input[type="range"]::-webkit-slider-runnable-track {
+    height: 5px;
+    background: #e8ddd4;
     border-radius: 999px;
 }
-input[type="range"]::-webkit-slider-thumb{
+
+.sideContainer input[type="range"]::-webkit-slider-thumb {
     appearance: none;
+    -webkit-appearance: none;
     width: 16px;
     height: 16px;
     border-radius: 50%;
-    background-color: #6b7280;;
-    transition: 0.2s ease;
+    background-color: #EC600F;
+    border: 3px solid #fff;
+    box-shadow: 0 2px 6px rgba(48, 37, 31, 0.18);
+    margin-top: -5.5px;
+    transition: transform 0.2s ease;
 }
-input[type="range"]::-webkit-slider-thumb:hover{
-    transform: scale(1.1);
+
+.sideContainer input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.15);
 }
-.ratings{
-    padding: 5px;
-    transition: background 0.4s ease;
+
+/* Rating options */
+.ratings {
+    padding: 6px 12px;
+    margin: 4px 0;
+    border-radius: 8px;
+    transition: background 0.3s ease, color 0.3s ease;
+    color: #66564D;
+    cursor: pointer;
 }
-.ratings:hover{
-    background-color: var(--accent-color);
-    color: white;
+
+.ratings:hover {
+    background-color: rgba(236, 96, 15, 0.1);
+    color: #EC600F;
 }

@@ -1,4 +1,5 @@
 import React from "react";
+import Navbar from '../components/home/navbar'
 import Hero from "../components/home/hero";
 import Footer from "../components/home/footer";
 import Trust from "../components/home/trust";
@@ -10,6 +11,7 @@ import NewsLetter from "../components/home/newsletter";
 function Home(){
  return(
     <>
+    <Navbar/>
    <Hero />
    <Category />
    <ProductCards />

@@ -1,12 +1,18 @@
-.title{
+.title {
     margin-top: 60px;
-    color: var(--accent-color);
+    color: #30251F;
     text-align: center;
+    font-size: 2.2rem;
+    font-weight: 650;
+    letter-spacing: -0.8px;
 }
-.subtitle{
-    font-size: 16px;
+
+.subtitle {
+    font-size: 15px;
     margin-left: 40px;
+    color: #81736A;
 }
-.headerContent{
-    line-height: 3;
+
+.headerContent {
+    line-height: 2.5;
 }

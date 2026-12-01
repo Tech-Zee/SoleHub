@@ -1,43 +1,80 @@
-.summary{
+
+.summary {
     height: 400px;
     width: 300px;
-    line-height: 3;
-    background-color: var(--accent-color);
+    min-width: 280px;
+    line-height: 2.5;
+    background: #F8F6F2;
+    color: #30251F;
+    border: 1px solid rgba(48, 37, 31, 0.08);
+    border-radius: 18px;
+    padding: 22px;
+    box-sizing: border-box;
+    box-shadow: 0 6px 22px rgba(48, 37, 31, 0.07);
+}
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    word-spacing: normal;
+    text-align: start;
+    color: #81736A;
+    font-size: 14px;
+}
+
+.totalRow {
+    display: flex;
+    justify-content: space-between;
+    word-spacing: normal;
+    text-align: start;
+    font-size: 17px;
+    font-weight: 700;
+    color: #30251F;
+    border-top: 1px solid #E5DCD4;
+    padding-top: 12px;
+    margin-top: 12px;
+}
+
+.title {
+    text-align: left;
+    color: #30251F;
+    font-size: 20px;
+    font-weight: 650;
+    margin: 0 0 18px;
+}
+
+.checkoutBtn {
+    margin-top: 35px;
+    width: 100%;
+    height: 45px;
+    border: none;
+    background-color: #EC600F;
     color: white;
-    border-radius: 15px;
-    padding: 10px;
-    backdrop-filter: blur(10px);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
 }
-.row{
-    word-spacing: 10px;
-    text-align: start;
-}
-.totalRow{
-    word-spacing: 10px;
-    text-align: start;
-}
-.title{
-    text-align: center;
-}
-.checkoutBtn{
-    margin-top: 40px;
-    width: 60%;
-    height: 40px;
-    border: 2px solid white;
-    background-color: white;
-    color: var(--accent-color);
-    border-radius: 10px;
-    transition: all 0.5s ease;
-}
-.checkoutBtn .link{
+
+.checkoutBtn .link {
     text-decoration: none;
-    color: var(--accent-color);
-}
-.link:hover{
     color: white;
 }
-.checkoutBtn:hover{
-    background-color: var(--accent-color);
+
+.checkoutBtn:hover {
+    background-color: #D95108;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 16px rgba(236, 96, 15, 0.22);
+}
+
+.checkoutBtn:hover .link {
     color: white;
+}
+
+@media (max-width: 800px) {
+    .summary {
+        width: 100%;
+        min-width: 0;
+        height: auto;
+    }
 }

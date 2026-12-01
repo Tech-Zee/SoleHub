@@ -1,168 +1,418 @@
+
+/* =================================
+   SOLEHUB — EDITORIAL HERO
+================================= */
+
 .carouselContainer {
-  width: 100%;
-  height: 450px;
-  position: relative;
+    position: relative;
+    width: 100%;
+    height: 620px;
+    overflow: hidden;
+    background: #F8F6F2;
 }
 
+/* =================================
+   HERO SLIDES
+================================= */
+
 .hero {
-  position: absolute;
-  inset: 0;
-
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-
-  padding: 0 60px;
-
-  opacity: 0;
-  visibility: hidden;
-  transform: scale(1);
-
-  transition: opacity 0.8s ease, transform 0.8s ease, visibility 1s ease;
-
-  pointer-events: none;
-  color: white;
-
-  margin-top: -50px;
-  z-index: -1000;
-  background-image: url(../assets/banner.png);
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    align-items: center;
+    gap: 45px;
+    padding: 55px clamp(35px, 7vw, 105px);
+    color: #242424;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateX(25px);
+    transition:
+        opacity 0.9s ease,
+        transform 1s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0.9s ease;
 }
 
 .active {
-  opacity: 1;
-  visibility: visible;
-  transform: scale(1);
-  z-index: 2;
-  pointer-events: auto;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(0);
+    z-index: 2;
 }
+
+/* =================================
+   TEXT CONTENT
+================================= */
 
 .textSection {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 30px;
-  max-width: 500px;
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    max-width: 520px;
 }
-.textSection h1{
-    font-size: 3rem;
+
+.eyebrow {
+    color: var(--accent-color);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    opacity: 0;
+    transform: translateY(20px);
 }
-.textSection p{
-    font-size: 2rem;
+
+.textSection h1 {
+    max-width: 560px;
+    margin: 0;
+    color: #242424;
+    font-size: clamp(3rem, 5vw, 4.8rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -2.5px;
+    opacity: 0;
+    transform: translateY(30px);
 }
-.textSection button{
-    width: 150px;
-    padding: 12px;
-    border: none;
-    background: var(--accent-color);
-    color: white;
+
+.textSection p {
+    max-width: 430px;
+    margin: 0;
+    color: #66615D;
+    font-size: clamp(1rem, 1.4vw, 1.2rem);
+    line-height: 1.8;
+    opacity: 0;
+    transform: translateY(25px);
+}
+
+/* =================================
+   TEXT ANIMATIONS
+================================= */
+
+.active .eyebrow {
+    animation: textReveal 0.8s ease forwards 0.2s;
+}
+
+.active .textSection h1 {
+    animation: textReveal 0.9s ease forwards 0.35s;
+}
+
+.active .textSection p {
+    animation: textReveal 0.9s ease forwards 0.5s;
+}
+
+.active .shopButton {
+    animation: textReveal 0.9s ease forwards 0.65s;
+}
+
+@keyframes textReveal {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =================================
+   SHOP BUTTON
+================================= */
+
+.shopButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    width: 175px;
+    min-height: 54px;
+    padding: 14px 22px;
+    background: #EC600F;
+    color: #fff;
+    border: 2px solid #EC600F;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 700;
+    box-sizing: border-box;
     cursor: pointer;
-    transition: 0.8s ease;
+    opacity: 0;
+    transform: translateY(20px);
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
 }
-.textSection button:hover{
-     background-color: #ff9500;
-    transform: translateY(-3px);
-    transition: 0.8s ease;
-    box-shadow: 0 8px 20px rgba(255,106,0,0.4);
-    color: white;
+
+.shopButton:hover {
+    background: transparent;
+    color: #EC600F;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(236, 96, 15, 0.13);
 }
+
+.shopButton span {
+    font-size: 1.3rem;
+    transition: transform 0.3s ease;
+}
+
+.shopButton:hover span {
+    transform: translateX(6px);
+}
+
+/* =================================
+   IMAGE AREA
+================================= */
+
 .imageSection {
-  flex: 1;
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
 }
 
-.imageSection img {
-  width: 450px;
-  height: 450px;
-  object-fit: contain;
+.imageFrame {
+    position: relative;
+    width: 100%;
+    height: 450px;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #EAE5DE;
+    opacity: 0;
+    transform: translateX(35px) scale(0.97);
+    transition:
+        opacity 1s ease,
+        transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-            /* Responsiveness */
- @media (min-width: 320px) and (max-width: 480px) {
-    .hero{
+.active .imageFrame {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+}
+
+.imageFrame img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 1.5s ease;
+}
+
+.active .imageFrame img {
+    animation: imageReveal 1.2s ease both;
+}
+
+@keyframes imageReveal {
+    from {
+        transform: scale(1.08);
+    }
+
+    to {
+        transform: scale(1);
+    }
+}
+
+/* =================================
+   CAROUSEL INDICATORS
+================================= */
+
+.carouselIndicators {
+    position: absolute;
+    z-index: 5;
+
+    left: clamp(35px, 7vw, 105px);
+    bottom: 35px;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.indicator {
+    width: 9px;
+    height: 9px;
+
+    padding: 0;
+
+    border: none;
+    border-radius: 20px;
+
+    background: #C7C1BA;
+    cursor: pointer;
+
+    transition:
+        width 0.4s ease,
+        background 0.4s ease;
+}
+
+.indicatorActive {
+    width: 34px;
+    background: #EC600F;
+}
+
+/* =================================
+   TABLET
+================================= */
+
+@media (max-width: 900px) {
+
+    .carouselContainer {
+        height: 540px;
+    }
+
+    .hero {
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 25px;
+        padding: 35px;
+    }
+
+    .textSection {
+        gap: 20px;
+    }
+
+    .textSection h1 {
+        font-size: clamp(2.5rem, 5vw, 3.6rem);
+    }
+
+    .textSection p {
+        font-size: 1rem;
+    }
+
+    .imageFrame {
+        height: 380px;
+    }
+
+    .carouselIndicators {
+        left: 35px;
+        bottom: 25px;
+    }
+}
+
+/* =================================
+   MOBILE
+================================= */
+
+@media (max-width: 650px) {
+
+    .carouselContainer {
+        height: 690px;
+    }
+
+    .hero {
+        display: flex;
         flex-direction: column;
-        justify-content: center;
-        text-align: center;
-        padding: 20px;
-        height: 450px;
-        margin-top: 0px;
+        justify-content: flex-start;
 
+        gap: 25px;
+        padding: 45px 22px 65px;
+
+        text-align: center;
     }
-    .textSection{
+
+    .textSection {
         align-items: center;
+        gap: 17px;
+
+        width: 100%;
         max-width: 100%;
-        margin-top: 50px;
- }
-    .textSection h1{
-        font-size: 2rem;
     }
-    .textSection p{
-        font-size: 0.9rem;
+
+    .eyebrow {
+        font-size: 0.68rem;
+        letter-spacing: 2px;
     }
-    .imageSection{
-        justify-content: center;
-        margin-top: 20px;
+
+    .textSection h1 {
+        max-width: 400px;
+
+        font-size: clamp(2.3rem, 9vw, 3.2rem);
+        line-height: 1.1;
+        letter-spacing: -1.5px;
     }
-    .imageSection img{
-        width: 250px;
-        height: 250px;
+
+    .textSection p {
+        max-width: 350px;
+
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
+
+    .shopButton {
+        width: 155px;
+        min-height: 50px;
+    }
+
+    .imageSection {
+        width: 100%;
+        flex: 1;
+        min-height: 0;
+    }
+
+    .imageFrame {
+        width: 100%;
+        height: 100%;
+        min-height: 240px;
+        max-height: 310px;
+    }
+
+    .carouselIndicators {
+        left: 50%;
+        bottom: 20px;
+        transform: translateX(-50%);
     }
 }
 
-  @media (min-width: 481px) and (max-width: 768px) {
-    .hero{
-        justify-content: center;
-        text-align: center;
-        padding: 20px;
-        height: 500px;
-        margin-top: 0;
+/* =================================
+   SMALL MOBILE
+================================= */
+
+@media (max-width: 380px) {
+
+    .carouselContainer {
+        height: 640px;
     }
-    .textSection{
-        align-items: center;
-        max-width: 100%;
-        margin-top: 50px;
- }
-    .textSection h1{
-        font-size: 3rem;
+
+    .hero {
+        padding: 35px 16px 55px;
+        gap: 20px;
     }
-    .textSection p{
-        font-size: 1rem;
+
+    .textSection h1 {
+        font-size: 2.1rem;
     }
-    .imageSection{
-        justify-content: center;
-        margin-top: 20px;
+
+    .imageFrame {
+        min-height: 210px;
     }
-    .imageSection img{
-        width: 250px;
-        height: 250px;
+}
+
+/* =================================
+   REDUCED MOTION
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hero,
+    .textSection *,
+    .shopButton,
+    .imageFrame,
+    .imageFrame img,
+    .indicator {
+        animation: none !important;
+        transition: none !important;
     }
-  }
-    @media (min-width: 769px) and (max-width: 1024px) {
-    .hero{
-        justify-content: center;
-        text-align: center;
-        padding: 20px;
-        height: 500px;
-        margin-top: 0;
+
+    .active .eyebrow,
+    .active .textSection h1,
+    .active .textSection p,
+    .active .shopButton,
+    .active .imageFrame {
+        opacity: 1;
+        transform: none;
     }
-    .textSection{
-        align-items: center;
-        max-width: 100%;
-        margin-top: 50px;
- }
-    .textSection h1{
-        font-size: 3rem;
-    }
-    .textSection p{
-        font-size: 1rem;
-    }
-    .imageSection{
-        justify-content: center;
-        margin-top: 20px;
-    }
-    .imageSection img{
-        width: 250px;
-        height: 250px;
-    }
-  }
+}

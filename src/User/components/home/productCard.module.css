@@ -1,76 +1,89 @@
-.cardContainer{
+
+.cardContainer {
     display: flex;
     justify-content: center;
     align-items: center;
     flex-wrap: wrap;
     gap: 50px;
     margin-top: 60px;
-    
 }
-.cardImage{
+
+.cardImage {
     height: 220px;
     width: 300px;
-    transition:background 0.5s ease-in-out,transform 0.9s ease,all 0.6s ease;
     border-radius: 12px;
     background-size: cover;
     background-position: center;
-    height: 220px;
-    transition: transform 0.4s ease;
     position: relative;
-    }  
-.cards{
+    overflow: hidden;
+    transition: transform 0.4s ease;
+}
+
+.cards {
     background: #ffffff;
     border-radius: 18px;
     padding: 16px;
     box-shadow:
-    0 2px 6px rgba(0, 0, 0, 0.04),
-    0 8px 20px rgba(0, 0, 0, 0.06);
+        0 2px 6px rgba(0, 0, 0, 0.04),
+        0 8px 20px rgba(0, 0, 0, 0.06);
     transition: all 0.3s ease;
 }
+
 .cards:hover .cardImage {
-  transform: scale(1.02);
+    transform: scale(1.02);
 }
+
 .overlay {
-  position: absolute;
-  /* height: 200px; */
-  inset: 0;
-  border-radius: 12px;
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
 
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    padding: 18px;
+    gap: 12px;
 
-  background: linear-gradient(
-    to top,
-    rgba(0, 0, 0, 0.6),
-    rgba(0, 0, 0, 0.6),
-    transparent
-  );
-    gap: 20px;
-  color: white;
+    background: transparent;
+    color: #30251F;
 }
-.button{
-    width: 200px;
-    padding:8px;
-    border: none;
-    background-color: var(--accent-color);
+
+.overlay h3 {
+    color: #30251F;
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.overlay p {
+    color: #66564D;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.button {
+    width: 150px;
+    padding: 9px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    background-color: #EC600F;
     color: white;
     cursor: pointer;
-    margin-left: 30px;
-    margin-bottom: 20px;
-    transition: background 0.9s ease, transform 0.6s ease;
-    border-radius: 6px;
+    border-radius: 5px;
+    margin: 0;
+    transition: all 0.3s ease;
 }
-.button:hover{
-    background-color: #ff9500;
-    transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(255,106,0,0.4);
-    color: white;
+
+.button:hover {
+    background-color: #d95108;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(236, 96, 15, 0.3);
 }
-.cardTitle{
+
+.cardTitle {
     margin-top: 50px;
     font-size: 2.5rem;
     margin-left: 60px;
+    color: #30251F;
 }
-

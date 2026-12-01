@@ -1,98 +1,188 @@
-import { Link } from "react-router-dom";
-// import Shop from "../../pages/shop";
-import React from "react";
+
 import { useState } from "react";
-import styles from './navbar.module.css';
-import exit from '../assets/exit.png';
-import {SportShoe,TextAlignJustify} from "lucide-react"
-import { House, ShoppingCart , CircleGauge, UserRoundPen} from 'lucide-react';
+import { Link } from "react-router-dom";
+import {
+    Footprints,
+    Menu,
+    X,
+    Search,
+    House,
+    ShoppingCart,
+    UserRoundPen
+} from "lucide-react";
 
+import styles from "./navbar.module.css";
 
-function NavBar(){
+function NavBar() {
     const [menuOpen, setMenuOpen] = useState(false);
-    return(
-       <>
-            {!menuOpen && (
-                <div className={styles.headIcon}>
-            <h1 className={styles.head}>SoleHub</h1>
-             <div className={styles.logo}>
-                    <SportShoe  size={40} color="rgb(236, 96, 15)"/>
+
+    const closeMenu = () => setMenuOpen(false);
+
+    const navLinks = [
+        { name: "Shop", path: "/shop" },
+        { name: "FAQ", path: "/faq" },
+        { name: "About", path: "/about" },
+        { name: "Contact", path: "/contact" }
+    ];
+
+    const actionLinks = [
+        { name: "Home", path: "/home", icon: House },
+        { name: "Cart", path: "/cart", icon: ShoppingCart },
+        { name: "Account", path: "/auth", icon: UserRoundPen }
+    ];
+
+    return (
+        <>
+            <header className={styles.header}>
+                <div className={styles.navbarInner}>
+
+                    {/* BRAND */}
+                    <Link
+                        to="/"
+                        className={styles.brand}
+                        onClick={closeMenu}
+                    >
+                        <span className={styles.brandName}>SoleHub</span>
+                        <Footprints
+                            size={29}
+                            strokeWidth={2}
+                            className={styles.brandIcon}
+                        />
+                    </Link>
+
+                    {/* DESKTOP NAVIGATION */}
+                    <nav className={styles.desktopNav}>
+                        <div className={styles.navLinks}>
+                            {navLinks.map((link) => (
+                                <Link
+                                    key={link.name}
+                                    to={link.path}
+                                    className={styles.navLink}
+                                >
+                                    {link.name}
+                                </Link>
+                            ))}
+                        </div>
+
+                        <div className={styles.searchBox}>
+                            <Search size={17} />
+                            <input
+                                type="search"
+                                placeholder="Search shoes..."
+                                aria-label="Search shoes"
+                            />
+                        </div>
+
+                        <div className={styles.actionIcons}>
+                            {actionLinks.map(({ name, path, icon: Icon }) => (
+                                <Link
+                                    key={name}
+                                    to={path}
+                                    className={styles.iconLink}
+                                    aria-label={name}
+                                    title={name}
+                                >
+                                    <Icon size={21} strokeWidth={1.8} />
+                                </Link>
+                            ))}
+                        </div>
+                    </nav>
+
+                    {/* MOBILE MENU BUTTON */}
+                    <button
+                        className={styles.menuButton}
+                        onClick={() => setMenuOpen(true)}
+                        aria-label="Open navigation menu"
+                        aria-expanded={menuOpen}
+                    >
+                        <Menu size={27} />
+                    </button>
+
                 </div>
-               
-            <button className={styles.hamButton} onClick={()=> setMenuOpen(true)}>
-            <TextAlignJustify />
-            </button>
-           </div>
-            )}  
-             <header>
-            <h1 className={styles.head2}>SoleHub</h1>
-               
-            <nav className={styles.desktopNav}>
-            <div className={styles.links}>
-                <Link className={styles.link} to= "/shop" onClick={()=> setMenuOpen(false)}>Shop</Link>
-                <Link className={styles.link} to= "/" onClick={()=> setMenuOpen(false)}>FAQ</Link>
-                <Link className={styles.link} to= "/about" onClick={()=> setMenuOpen(false)}>About</Link>
-                <Link className={styles.link} to= "" onClick={()=> setMenuOpen(false)}>Contact</Link>
-            </div>
-            <div className={styles.headerInput}>
-                <input type="search" name="" id="" placeholder="Search shoes" className={styles.search} onClick={()=> setMenuOpen(false)}/>
-            </div>
-            <div className={styles.icons}>
-            <Link to= "/Home" onClick={()=> setMenuOpen(false)}> 
-            <House color='#ffff'/>
-             </Link>
-            <Link to= "/cart" onClick={()=> setMenuOpen(false)}> 
-            <ShoppingCart  color='#ffff'/>
-            
-            </Link>
-            <Link to= "/dashboard" onClick={()=> setMenuOpen(false)}>
-            <CircleGauge color='#ffff' />
-            </Link>
-            <Link to= "/auth" onClick={()=> setMenuOpen(false)}>
-            <UserRoundPen color='#ffff'/>
-            </Link>
-            </div>
+            </header>
 
-
-            </nav>
+            {/* MOBILE MENU */}
             {menuOpen && (
-                <div className={styles.menuOverlay}>
-            <button className={styles.exit} onClick={()=> setMenuOpen(false)}>
-            <img src={exit} alt="" className={styles.exit} />
-            </button>
+                <div
+                    className={styles.menuOverlay}
+                    onClick={closeMenu}
+                >
+                    <div
+                        className={styles.mobileMenu}
+                        onClick={(event) => event.stopPropagation()}
+                    >
+                        <div className={styles.mobileMenuHeader}>
+                            <Link
+                                to="/"
+                                className={styles.brand}
+                                onClick={closeMenu}
+                            >
+                                <span className={styles.brandName}>SoleHub</span>
+                                <Footprints
+                                    size={27}
+                                    className={styles.brandIcon}
+                                />
+                            </Link>
 
-            <nav className={styles.menuNav}>
-            <div className={styles.links}>
-                <Link className={styles.link} to= "/Shop" onClick={()=> setMenuOpen(false)}>Shop </Link>
-                <Link className={styles.link} to= "" onClick={()=> setMenuOpen(false)}>FAQ</Link>
-                <Link className={styles.link} to= "/about" onClick={()=> setMenuOpen(false)}>About</Link>
-                <Link className={styles.link} to= "" onClick={()=> setMenuOpen(false)}>Contact</Link>
-            </div>
-            <div className={styles.headerInput}>
-                <input type="search" name="" id="" placeholder="Search shoes" className={styles.search} />
-            </div>
-            <div className={styles.icons}>
-           <Link to= "/Home" onClick={()=> setMenuOpen(false)}> 
-            <House color='#ffff'/>
-             </Link>
-            <Link to= "/cart" onClick={()=> setMenuOpen(false)}> 
-            <ShoppingCart  color='#ffff'/>
-            
-            </Link>
-            <Link to= "/dashboard" onClick={()=> setMenuOpen(false)}>
-            <CircleGauge color='#ffff' />
-            </Link>
-            <Link to= "/auth" onClick={()=> setMenuOpen(false)}>
-            <UserRoundPen color='#ffff'/>
-            </Link>
-            </div>
+                            <button
+                                className={styles.closeButton}
+                                onClick={closeMenu}
+                                aria-label="Close navigation menu"
+                            >
+                                <X size={27} />
+                            </button>
+                        </div>
 
+                        <p className={styles.menuEyebrow}>
+                            EXPLORE SOLEHUB
+                        </p>
 
-            </nav>
+                        <nav className={styles.mobileNavLinks}>
+                            {navLinks.map((link, index) => (
+                                <Link
+                                    key={link.name}
+                                    to={link.path}
+                                    className={styles.mobileNavLink}
+                                    style={{ "--index": index }}
+                                    onClick={closeMenu}
+                                >
+                                    {link.name}
+                                    <span>↗</span>
+                                </Link>
+                            ))}
+                        </nav>
+
+                        <div className={styles.mobileSearch}>
+                            <Search size={18} />
+                            <input
+                                type="search"
+                                placeholder="Search shoes..."
+                                aria-label="Search shoes"
+                            />
+                        </div>
+
+                        <div className={styles.mobileActions}>
+                            {actionLinks.map(({ name, path, icon: Icon }) => (
+                                <Link
+                                    key={name}
+                                    to={path}
+                                    className={styles.mobileAction}
+                                    onClick={closeMenu}
+                                >
+                                    <Icon size={21} />
+                                    <span>{name}</span>
+                                </Link>
+                            ))}
+                        </div>
+
+                        <p className={styles.menuFooter}>
+                            FIND YOUR PERFECT FIT.
+                        </p>
+                    </div>
                 </div>
             )}
-        </header>
         </>
-    )
+    );
 }
+
 export default NavBar;
