@@ -1,63 +1,104 @@
-
 .sideContainer {
-    width: 20%;
-    height: 100%;
+    width: 100%;
+    height: auto;
+    min-height: 100%;
+    position: static;
+
     background: rgba(255, 255, 255, 0.72);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
+
     padding: 18px;
-    position: fixed;
     color: #30251F;
+
     box-shadow: 4px 0 24px rgba(48, 37, 31, 0.08);
     border: 1px solid rgba(255, 255, 255, 0.55);
     border-radius: 0 18px 18px 0;
-    overflow-y: auto;
-    scrollbar-width: thin;
-    scrollbar-color: #d8c8bb transparent;
+
+    overflow: visible;
 }
 
-/* Sidebar headings */
+/* SIDEBAR HEADINGS */
+
 .sideContainer h2 {
-    font-size: 19px;
-    font-weight: 600;
+    margin: 24px 0 12px;
+    font-size: 17px;
+    font-weight: 650;
     color: #30251F;
-    margin-bottom: 18px;
-    margin-top: 24px;
     letter-spacing: -0.3px;
 }
 
-/* Sidebar introductory text */
-.sideText {
-    margin-top: 35px;
-    font-size: 16px;
-    line-height: 1.8;
-    color: #76665C;
+.sideContainer h2:first-child {
+    margin-top: 4px;
 }
 
-/* General sidebar buttons */
+/* LISTS */
+
+.sideContainer ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sideContainer li {
+    margin: 3px 0;
+}
+
+/* GENERAL BUTTONS */
+
 .sideContainer button {
-    background-color: transparent;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    width: 100%;
+    padding: 7px 10px;
+
     border: none;
-    outline: none;
-    transition: color 0.3s ease, background 0.3s ease;
+    border-radius: 7px;
+    background: transparent;
+
     color: #66564D;
-    line-height: 2;
-    cursor: pointer;
     font-size: 14px;
+    line-height: 1.5;
+    text-align: left;
+
+    cursor: pointer;
+    transition:
+        color 0.25s ease,
+        background 0.25s ease;
 }
 
 .sideContainer button:hover {
     color: #EC600F;
+    background: rgba(236, 96, 15, 0.07);
 }
 
-/* Price range slider */
+/* ACTIVE FILTER */
+
+.sideContainer button.active,
+.sideContainer .active {
+    color: #EC600F;
+    background: rgba(236, 96, 15, 0.10);
+    font-weight: 600;
+}
+
+/* PRICE FILTER */
+
+.sideContainer p {
+    margin: 0;
+    color: #74685F;
+    font-size: 13px;
+}
+
 .sideContainer input[type="range"] {
+    display: block;
     width: 100%;
+    margin: 15px 0 8px;
     background: transparent;
     appearance: none;
     -webkit-appearance: none;
     cursor: pointer;
-    margin: 12px 0;
 }
 
 .sideContainer input[type="range"]::-webkit-slider-runnable-track {
@@ -66,34 +107,79 @@
     border-radius: 999px;
 }
 
+.sideContainer input[type="range"]::-moz-range-track {
+    height: 5px;
+    background: #e8ddd4;
+    border-radius: 999px;
+}
+
 .sideContainer input[type="range"]::-webkit-slider-thumb {
-    appearance: none;
-    -webkit-appearance: none;
     width: 16px;
     height: 16px;
-    border-radius: 50%;
-    background-color: #EC600F;
-    border: 3px solid #fff;
-    box-shadow: 0 2px 6px rgba(48, 37, 31, 0.18);
     margin-top: -5.5px;
-    transition: transform 0.2s ease;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    background: #EC600F;
+    box-shadow: 0 2px 6px rgba(48, 37, 31, 0.18);
+    appearance: none;
+    -webkit-appearance: none;
 }
 
-.sideContainer input[type="range"]::-webkit-slider-thumb:hover {
-    transform: scale(1.15);
+.sideContainer input[type="range"]::-moz-range-thumb {
+    width: 11px;
+    height: 11px;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    background: #EC600F;
+    box-shadow: 0 2px 6px rgba(48, 37, 31, 0.18);
 }
 
-/* Rating options */
-.ratings {
-    padding: 6px 12px;
+/* RATING BUTTONS */
+
+.sideContainer .ratings {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 3px;
+    padding: 8px 9px;
     margin: 4px 0;
-    border-radius: 8px;
-    transition: background 0.3s ease, color 0.3s ease;
-    color: #66564D;
-    cursor: pointer;
+    font-size: 13px;
 }
 
-.ratings:hover {
-    background-color: rgba(236, 96, 15, 0.1);
-    color: #EC600F;
+.sideContainer .ratings svg {
+    flex-shrink: 0;
+}
+
+/* REMOVE OLD LINE BREAK SPACING */
+
+.sideContainer br {
+    display: none;
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+    .sideContainer {
+        position: static;
+        max-height: none;
+        overflow: visible;
+        padding: 20px;
+        border-radius: 12px;
+    }
+
+    .sideContainer h2 {
+        margin-top: 20px;
+    }
+
+    .sideContainer h2:first-child {
+        margin-top: 0;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    .sideContainer button {
+        transition: none;
+    }
 }

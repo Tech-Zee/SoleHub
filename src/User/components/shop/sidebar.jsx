@@ -146,6 +146,35 @@ function SideBar({
       <h2>Quick Picks</h2>
 
       <ul>
+        <ul>
+    <li>
+        <button
+            onClick={() => setSelectedPick("all")}
+            className={
+                selectedPick === "all"
+                    ? styles.active
+                    : styles.categoryBtn
+            }
+        >
+            All Picks
+        </button>
+    </li>
+
+    {picks.map((pick) => (
+        <li key={pick.id}>
+            <button
+                onClick={() => setSelectedPick(pick.id)}
+                className={
+                    selectedPick === pick.id
+                        ? styles.active
+                        : styles.categoryBtn
+                }
+            >
+                {pick.label}
+            </button>
+        </li>
+    ))}
+</ul>
       {picks.map((pick) => (
   <li key={pick.id}>
     <button

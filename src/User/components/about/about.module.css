@@ -1,106 +1,275 @@
 
 .aboutContainer {
     display: flex;
-    justify-content: center;
-    align-items: center;
     flex-direction: column;
+    align-items: center;
+    justify-content: center;
     gap: 5rem;
-    margin-top: 5rem;
+
+    width: 100%;
+    padding: 55px 5% 70px;
+    overflow: hidden;
 }
 
-.aboutContent {
+/* BOTH SECTIONS */
+
+.aboutContent,
+.storyContent {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 3rem;
+    gap: clamp(2rem, 5vw, 4rem);
+
     width: 100%;
     max-width: 1200px;
-    padding: 0 1rem;
 }
 
-/* About text animation */
-.aboutDescription {
-    font-size: 1.125rem;
-    line-height: 1.8;
-    color: #333;
+/* TEXT SECTIONS */
+
+.aboutText,
+.storyText {
     flex: 1;
-    opacity: 0;
-    transform: translateX(-40px);
-    transition:
-        opacity 1s ease,
-        transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+    min-width: 0;
 }
-.aboutText h1{
+
+.aboutText h1,
+.storyText h1 {
     color: var(--accent-color);
+    font-size: clamp(2rem, 3vw, 2.7rem);
+    font-weight: 700;
+    letter-spacing: -1.2px;
+    margin: 0 0 22px;
 }
-.storyText h1{
-    color: var(--accent-color);
+
+/* DESCRIPTIONS */
+
+.aboutDescription,
+.storyDescription {
+    font-size: clamp(0.95rem, 1.3vw, 1.125rem);
+    line-height: 1.9;
+    color: #5f554e;
+    white-space: pre-line;
 }
-/* About image animation */
+
+/* IMAGE CONTAINER */
+
 .aboutImage {
     position: relative;
     width: 45%;
     max-width: 550px;
-    height: 450px;
+    height: 440px;
     flex-shrink: 0;
+
     overflow: hidden;
-    border-radius: 8px;
+    border-radius: 10px;
     background: #EAE5DE;
+
+    box-shadow: 0 12px 30px rgba(48, 37, 31, 0.07);
+
     opacity: 0;
     transform: translateX(40px) scale(0.96);
+
     transition:
-        opacity 1s ease,
-        transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+        opacity 0.9s ease,
+        transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Reveal both when active */
-.active .aboutDescription {
+/* IMAGE */
+
+.image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+
+    transition: transform 1.2s ease;
+}
+
+.aboutImage:hover .image {
+    transform: scale(1.05);
+}
+
+/* SCROLL REVEAL */
+
+.aboutText,
+.storyText {
+    opacity: 0;
+    transform: translateX(-35px);
+
+    transition:
+        opacity 0.9s ease,
+        transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.active .aboutText,
+.active .storyText {
     opacity: 1;
     transform: translateX(0);
-    transition-delay: 0.15s;
+    transition-delay: 0.1s;
 }
 
 .active .aboutImage {
     opacity: 1;
     transform: translateX(0) scale(1);
-    transition-delay: 0.3s;
+    transition-delay: 0.25s;
 }
 
-/* Image itself */
-.image {
-    width: 100%;
-    height: 100%;
-    display: block;
-    object-fit: cover;
-    object-position: center;
+/* TABLET */
 
-    transition: transform 1.5s ease;
-}
+@media (max-width: 900px) {
+    .aboutContainer {
+        gap: 4rem;
+        padding: 45px 4% 60px;
+    }
 
-.aboutImage:hover .image {
-    transform: scale(1.06);
-}
+    .aboutContent,
+    .storyContent {
+        gap: 2rem;
+    }
 
-/* Story section */
-.storyContent {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 3rem;
-    width: 100%;
-    max-width: 1200px;
-    padding: 0 1rem;
-}
+    .aboutImage {
+        width: 43%;
+        height: 350px;
+    }
 
-.storyDescription {
-    font-size: 1.125rem;
-    line-height: 1.8;
-    color: #333;
-}
+    .aboutText h1,
+    .storyText h1 {
+        margin-bottom: 16px;
+    }
 
-/* Accessibility */
-@media (prefers-reduced-motion: reduce) {
     .aboutDescription,
+    .storyDescription {
+        font-size: 0.95rem;
+        line-height: 1.8;
+    }
+}
+
+/* SMALL TABLETS */
+
+@media (max-width: 700px) {
+    .aboutContainer {
+        gap: 3.5rem;
+        padding: 35px 5% 50px;
+    }
+
+    .aboutContent,
+    .storyContent {
+        gap: 1.5rem;
+    }
+
+    .aboutImage {
+        height: 290px;
+    }
+
+    .aboutText h1,
+    .storyText h1 {
+        font-size: 1.9rem;
+    }
+
+    .aboutDescription,
+    .storyDescription {
+        font-size: 0.9rem;
+        line-height: 1.75;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 560px) {
+    .aboutContainer {
+        gap: 3.5rem;
+        padding: 35px 20px 50px;
+    }
+
+    .aboutContent,
+    .storyContent {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1.5rem;
+    }
+
+    /* Keep both images below their text */
+    .aboutContent .aboutImage {
+        order: 2;
+    }
+
+    .storyContent .aboutImage {
+        order: 2;
+    }
+
+    .aboutText,
+    .storyText {
+        width: 100%;
+    }
+
+    .aboutText h1,
+    .storyText h1 {
+        font-size: 1.9rem;
+        margin-bottom: 14px;
+    }
+
+    .aboutDescription,
+    .storyDescription {
+        font-size: 0.95rem;
+        line-height: 1.8;
+    }
+
+    .aboutImage {
+        width: 100%;
+        max-width: none;
+        height: 320px;
+        border-radius: 9px;
+    }
+
+    .aboutText,
+    .storyText {
+        transform: translateY(25px);
+    }
+
+    .active .aboutText,
+    .active .storyText {
+        transform: translateY(0);
+    }
+
+    .aboutImage {
+        transform: translateY(25px) scale(0.97);
+    }
+
+    .active .aboutImage {
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* SMALL PHONES */
+
+@media (max-width: 380px) {
+    .aboutContainer {
+        padding: 30px 16px 40px;
+        gap: 3rem;
+    }
+
+    .aboutText h1,
+    .storyText h1 {
+        font-size: 1.7rem;
+    }
+
+    .aboutDescription,
+    .storyDescription {
+        font-size: 0.88rem;
+        line-height: 1.75;
+    }
+
+    .aboutImage {
+        height: 260px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .aboutText,
+    .storyText,
     .aboutImage,
     .image {
         transition: none;

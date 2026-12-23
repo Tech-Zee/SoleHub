@@ -1,33 +1,117 @@
-.wrapper{
+.wrapper {
     display: flex;
+    align-items: flex-start;
     gap: 2rem;
+
+    width: 100%;
+    padding: 100px 3% 40px;
 }
-.side{
-    width: 320px;
+
+.side {
+    flex: 0 0 260px;
+    width: 260px;
+    min-width: 0;
 }
-.cards{
+
+.cards {
     flex: 1;
+    min-width: 0;
 }
 
 .toast {
-  position: fixed;
-  top: 20px;
-  right: 20px;
-  background: black;
-  color: white;
-  padding: 12px 18px;
-  border-radius: 8px;
-  z-index: 999;
-  animation: slide 0.3s ease;
+    position: fixed;
+    top: 90px;
+    right: 20px;
+    background: black;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 8px;
+    z-index: 999;
+    animation: slide 0.3s ease;
 }
 
 @keyframes slide {
-  from {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE FILTER BUTTON */
+
+.filterToggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    width: 100%;
+    padding: 12px 18px;
+    border: 1px solid #e8ddd4;
+    border-radius: 8px;
+    background: #fff;
+    color: #30251F;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.filterToggle:hover {
+    background: #faf5f0;
+    border-color: #EC600F;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+    .wrapper {
+        grid-template-columns: 220px minmax(0, 1fr);
+        gap: 22px;
+        padding: 28px 3%;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+    .wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 18px;
+        padding: 100px 5% 25px;
+    }
+
+    .filterToggle {
+        display: flex !important;
+        position: relative;
+        z-index: 10;
+    }
+
+    .side {
+        display: none;
+        width: 100%;
+    }
+
+    .sideOpen {
+        display: block !important;
+    }
+
+    .cards {
+        width: 100%;
+    }
+}
+
+/* SMALL PHONES */
+
+@media (max-width: 380px) {
+    .wrapper {
+        padding: 20px 4%;
+        gap: 14px;
+    }
 }

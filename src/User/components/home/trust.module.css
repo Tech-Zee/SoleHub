@@ -1,60 +1,203 @@
 
-.cardTitle{
-    margin-top: 50px;
-    font-size: 2.5rem;
-    margin-left: 60px;
-}
-.cardParagraph{
-    font-size: 1.5rem;
-    margin-top: 30px;
-    margin-left: 60px;
-    margin-bottom: 40px;
+/* SECTION TITLE */
+
+.cardTitle {
+    margin: 55px 0 0 0;
+    padding: 0 5%;
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    line-height: 1.2;
+    letter-spacing: -1.2px;
+    font-weight: 700;
+    color: #30251F;
 }
 
-.cardContainer{
+/* SECTION DESCRIPTION */
+
+.cardParagraph {
+    margin: 18px 0 40px;
+    padding: 0 5%;
+    max-width: 780px;
+    font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+    line-height: 1.8;
+    font-weight: 400;
+    color: #74685F;
+}
+
+/* CARD CONTAINER */
+
+.cardContainer {
+    width: 100%;
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: stretch;
     flex-wrap: wrap;
-    gap: 60px;
+    gap: clamp(18px, 3vw, 35px);
+    padding: 0 5%;
+    margin-bottom: 55px;
 }
-.card{
-    width: 300px;
-    height: 220px;
-    background-color: rgba(255,255,255,0.12);
-    backdrop-filter: blur(10px);
-    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
-    text-align:left;
-    padding: 5px;
-    transition: transform 0.5s ease;
-}
-.card:hover{
-    transform: translateY(-4px);
-    box-shadow: 0 5px 12px rgba(0,0,0,0.06);
-}
-.card p{
-    font-size: 14px;
-    font-weight: 400;
-    color: #6b7280;
-    max-width: 220px;
-    line-height: 2;
-    letter-spacing: 0.2px;
 
+/* INDIVIDUAL CARD */
+
+.card {
+    flex: 1 1 260px;
+    max-width: 320px;
+    min-height: 220px;
+    padding: 28px 25px;
+
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    border: 1px solid rgba(48, 37, 31, 0.07);
+    border-radius: 10px;
+
+    box-shadow: 0 8px 24px rgba(48, 37, 31, 0.05);
+
+    text-align: left;
+
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease,
+        border-color 0.35s ease;
 }
-.card h2{
-    font-size: 16px;
-    font-weight: 600;
-    color: #111827;
-    margin-bottom: 8px;
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 30px rgba(48, 37, 31, 0.09);
+    border-color: rgba(236, 96, 15, 0.2);
 }
-.icon{
-    margin-bottom: 14px;
+
+/* CARD HEADING */
+
+.card h2 {
+    margin: 0 0 12px;
+    font-size: clamp(1rem, 1.3vw, 1.1rem);
+    line-height: 1.4;
+    font-weight: 650;
+    color: #30251F;
 }
-@media (min-width: 320px) and (max-width: 480px) {
-    .cardTitle{
-    margin-left: 30px;
+
+/* CARD DESCRIPTION */
+
+.card p {
+    max-width: 100%;
+    margin: 0;
+    font-size: clamp(0.85rem, 1vw, 0.9rem);
+    line-height: 1.8;
+    letter-spacing: 0.1px;
+    font-weight: 400;
+    color: #74685F;
 }
-    .cardParagraph{
-    margin-bottom: 40px;
+
+/* CARD ICON */
+
+.icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+    color: #EC600F;
 }
+
+/* TABLET */
+
+@media (max-width: 768px) {
+    .cardTitle {
+        margin-top: 40px;
+        padding: 0 6%;
+    }
+
+    .cardParagraph {
+        padding: 0 6%;
+        margin-top: 14px;
+        margin-bottom: 30px;
+    }
+
+    .cardContainer {
+        gap: 20px;
+        padding: 0 6%;
+    }
+
+    .card {
+        flex: 1 1 220px;
+        min-height: 205px;
+        padding: 24px 20px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+    .cardTitle {
+        margin-top: 32px;
+        padding: 0 20px;
+        font-size: 1.75rem;
+        letter-spacing: -0.8px;
+    }
+
+    .cardParagraph {
+        padding: 0 20px;
+        margin-top: 12px;
+        margin-bottom: 26px;
+        font-size: 0.9rem;
+        line-height: 1.7;
+    }
+
+    .cardContainer {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+        padding: 0 20px;
+        margin-bottom: 35px;
+    }
+
+    .card {
+        width: 100%;
+        max-width: none;
+        min-height: auto;
+        padding: 24px 22px;
+    }
+
+    .card h2 {
+        font-size: 1rem;
+    }
+
+    .card p {
+        font-size: 0.875rem;
+        line-height: 1.75;
+    }
+
+    .icon {
+        margin-bottom: 13px;
+    }
+}
+
+/* VERY SMALL PHONES */
+
+@media (max-width: 350px) {
+    .cardTitle {
+        font-size: 1.55rem;
+        padding: 0 16px;
+    }
+
+    .cardParagraph {
+        padding: 0 16px;
+        font-size: 0.85rem;
+    }
+
+    .cardContainer {
+        padding: 0 16px;
+    }
+
+    .card {
+        padding: 21px 18px;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    .card {
+        transition: none;
+    }
 }

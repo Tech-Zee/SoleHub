@@ -11,3 +11,19 @@ body{
 html{
   scroll-behavior: smooth;
 }
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    margin: 0;
+}
+
+#root {
+    width: 100%;
+    min-height: 100vh;
+}
