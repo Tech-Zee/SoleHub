@@ -320,6 +320,40 @@
     letter-spacing: 2px;
 }
 
+
+/* WISHLIST ICON AND COUNT */
+
+.wishlistLink {
+    position: relative;
+}
+
+.wishlistBadge {
+    position: absolute;
+    top: -9px;
+    right: -10px;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50px;
+    background: #EC600F;
+    color: #FFFFFF;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1;
+    box-sizing: border-box;
+}
+
+.mobileActionIcon {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
 /* ANIMATIONS */
 
 @keyframes fadeIn {

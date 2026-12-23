@@ -1,4 +1,3 @@
-
 .Herocontainer {
     position: relative;
     display: flex;
@@ -7,11 +6,32 @@
     min-height: 580px;
     height: 650px;
     overflow: hidden;
+    background-color: #EAE0D4;
+}
+
+/* Background image and zoom animation */
+
+.Herocontainer::before {
+    content: "";
+    position: absolute;
+    inset: 0;
     background-image: url("../assets/hero7.png");
     background-repeat: no-repeat;
     background-size: cover;
     background-position: center 48%;
-    background-color: #EAE0D4;
+    transform: scale(1.08);
+    animation: heroZoom 1.8s ease-out forwards;
+    z-index: 0;
+}
+
+@keyframes heroZoom {
+    from {
+        transform: scale(1.08);
+    }
+
+    to {
+        transform: scale(1);
+    }
 }
 
 /* Soft gradient behind the text */
@@ -48,6 +68,8 @@
     font-size: 0.85rem;
     font-weight: 700;
     letter-spacing: 3px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.2s forwards;
 }
 
 .heroText {
@@ -56,6 +78,8 @@
     font-weight: 800;
     line-height: 1.08;
     margin: 0;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.4s forwards;
 }
 
 .heroDescription {
@@ -64,7 +88,25 @@
     line-height: 1.8;
     max-width: 430px;
     margin: 0;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.6s forwards;
 }
+
+/* Text entrance animation */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* CTA button */
 
 .heroButton {
     display: inline-flex;
@@ -73,18 +115,25 @@
     background-color: var(--accent-color);
     color: white;
     padding: 0.9rem 1.8rem;
+    border: 1px solid var(--accent-color);
     border-radius: 5px;
     text-decoration: none;
     font-weight: 600;
-    transition: all 0.3s ease;
     margin-top: 0.5rem;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.8s forwards;
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
 }
 
 .heroButton:hover {
     background-color: white;
     color: var(--accent-color);
-    border: 1px solid var(--accent-color);
     transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(48, 37, 31, 0.12);
 }
 
 /* Tablet */
@@ -92,6 +141,9 @@
 @media (max-width: 900px) {
     .Herocontainer {
         height: 550px;
+    }
+
+    .Herocontainer::before {
         background-position: 55% center;
     }
 
@@ -107,6 +159,9 @@
     .Herocontainer {
         min-height: 550px;
         height: auto;
+    }
+
+    .Herocontainer::before {
         background-position: 58% center;
     }
 
@@ -131,5 +186,19 @@
 
     .heroDescription {
         font-size: 0.95rem;
+    }
+}
+
+/* Accessibility: respect reduced motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+    .Herocontainer::before,
+    .heroEyebrow,
+    .heroText,
+    .heroDescription,
+    .heroButton {
+        animation: none;
+        opacity: 1;
+        transform: none;
     }
 }

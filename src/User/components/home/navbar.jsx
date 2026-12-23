@@ -8,12 +8,13 @@ import {
     Search,
     House,
     ShoppingCart,
-    UserRoundPen
+    UserRoundPen,
+    Heart
 } from "lucide-react";
 
 import styles from "./navbar.module.css";
 
-function NavBar() {
+function NavBar({ wishlist = [] }) {
     const [menuOpen, setMenuOpen] = useState(false);
 
     const closeMenu = () => setMenuOpen(false);
@@ -27,6 +28,7 @@ function NavBar() {
 
     const actionLinks = [
         { name: "Home", path: "/home", icon: House },
+        { name: "Wishlist", path: "/wishlist", icon: Heart },
         { name: "Cart", path: "/cart", icon: ShoppingCart },
         { name: "Account", path: "/auth", icon: UserRoundPen }
     ];
@@ -78,11 +80,27 @@ function NavBar() {
                                 <Link
                                     key={name}
                                     to={path}
-                                    className={styles.iconLink}
-                                    aria-label={name}
+                                    className={`${styles.iconLink} ${
+                                        name === "Wishlist" ? styles.wishlistLink : ""
+                                    }`}
+                                    aria-label={
+                                        name === "Wishlist"
+                                            ? `Wishlist, ${wishlist.length} saved items`
+                                            : name
+                                    }
                                     title={name}
+                                    onClick={closeMenu}
                                 >
-                                    <Icon size={21} strokeWidth={1.8} />
+                                    <Icon
+                                        size={21}
+                                        strokeWidth={1.8}
+                                    />
+
+                                    {name === "Wishlist" && wishlist.length > 0 && (
+                                        <span className={styles.wishlistBadge}>
+                                            {wishlist.length}
+                                        </span>
+                                    )}
                                 </Link>
                             ))}
                         </div>
@@ -169,7 +187,16 @@ function NavBar() {
                                     className={styles.mobileAction}
                                     onClick={closeMenu}
                                 >
-                                    <Icon size={21} />
+                                    <span className={styles.mobileActionIcon}>
+                                        <Icon size={21} />
+
+                                        {name === "Wishlist" && wishlist.length > 0 && (
+                                            <span className={styles.wishlistBadge}>
+                                                {wishlist.length}
+                                            </span>
+                                        )}
+                                    </span>
+
                                     <span>{name}</span>
                                 </Link>
                             ))}

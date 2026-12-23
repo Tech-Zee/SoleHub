@@ -1,0 +1,192 @@
+
+.faq_categories {
+    width: 100%;
+    max-width: 1250px;
+    margin: 5rem auto;
+    padding: 0 2rem;
+}
+
+/* Section heading */
+
+.categoryHeader {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 2rem;
+}
+
+.categoryEyebrow {
+    color: var(--accent-color);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+}
+
+.categoryHeader h2 {
+    color: #30251F;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    margin: 0.8rem 0;
+}
+
+.categoryHeader p {
+    color: #81736A;
+    font-size: 1rem;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* All topics button */
+
+.allTopics {
+    display: block;
+    margin: 0 auto 2rem;
+    padding: 0.65rem 1.5rem;
+    border: 1px solid #EC600F;
+    border-radius: 30px;
+    background: transparent;
+    color: #EC600F;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.allTopics:hover,
+.activeAll {
+    background: #EC600F;
+    color: white;
+}
+
+/* Category grid */
+
+.catContainer {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+/* Individual cards */
+
+.catBox {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    min-height: 230px;
+    padding: 1.8rem;
+    background: #FFFFFF;
+    border: 1px solid #EAE5DE;
+    border-radius: 14px;
+    cursor: pointer;
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease,
+        background-color 0.3s ease;
+}
+
+.catBox:hover {
+    transform: translateY(-5px);
+    border-color: #EC600F;
+    box-shadow: 0 10px 25px rgba(48, 37, 31, 0.08);
+}
+
+.catBox.active {
+    border: 1.5px solid #EC600F;
+    background: #FFF9F4;
+    box-shadow: 0 8px 22px rgba(236, 96, 15, 0.1);
+}
+
+/* Icon */
+
+.catIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    background: #F8F0E9;
+    color: #EC600F;
+    margin-bottom: 1.2rem;
+    transition: all 0.3s ease;
+}
+
+.catBox:hover .catIcon,
+.catBox.active .catIcon {
+    background: #EC600F;
+    color: white;
+}
+
+/* Card text */
+
+.catBox h3 {
+    color: #30251F;
+    font-size: 1.15rem;
+    font-weight: 650;
+    margin: 0 0 0.6rem;
+}
+
+.catContent p {
+    color: #81736A;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Explore link-style text */
+
+.catArrow {
+    color: #EC600F;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-top: auto;
+    padding-top: 1.3rem;
+}
+
+/* Keyboard accessibility */
+
+.catBox:focus-visible,
+.allTopics:focus-visible {
+    outline: 3px solid rgba(236, 96, 15, 0.35);
+    outline-offset: 4px;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+    .catContainer {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .faq_categories {
+        padding: 0 1.2rem;
+        margin: 3.5rem auto;
+    }
+
+    .catContainer {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .catBox {
+        min-height: 200px;
+        padding: 1.5rem;
+    }
+
+    .categoryHeader p {
+        font-size: 0.92rem;
+    }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .catBox,
+    .catIcon,
+    .allTopics {
+        transition: none;
+    }
+}

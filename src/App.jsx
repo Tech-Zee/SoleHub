@@ -7,6 +7,9 @@ import CartPage from "./User/pages/cart";
 import Checkout from "./User/components/checkout/checkout"
 import Success from "./User/pages/success"
 import About from "./User/pages/about";
+import Contact from "./User/pages/contact"
+import Faq from "./User/pages/faq"
+import Wishlist from "./User/pages/wishlist";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
 function App() {
@@ -65,8 +68,7 @@ function App() {
 
   return (
     <Router>
-      <NavBar />
-
+    <NavBar wishlist={wishlist} />
       <Routes>
         <Route path="/Home" element={<Home />} />
 
@@ -110,6 +112,19 @@ function App() {
   <Route path="/checkout" element={<Checkout cart = {cart}/>}/>
   <Route path="/success" element= {<Success />}/>
   <Route path="/about" element = {<About/>} />
+    <Route path="/contact" element = {<Contact/>} />
+    <Route path="/faq" element = {<Faq/>} />
+    <Route
+    path="/wishlist"
+    element={
+        <Wishlist
+            wishlist={wishlist}
+            toggleWishlist={toggleWishlist}
+            addToCart={addToCart}
+            cart={cart}
+        />
+    }
+/>
       </Routes>
     </Router>
   );

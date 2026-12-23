@@ -1,0 +1,338 @@
+
+.Herocontainer {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 580px;
+    height: 650px;
+    overflow: hidden;
+    background-color: #EAE0D4;
+}
+
+/* Background image and zoom animation */
+
+.Herocontainer::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("../assets/faqhero.jpeg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center 48%;
+    transform: scale(1.08);
+    animation: heroZoom 1.8s ease-out forwards;
+    z-index: 0;
+}
+
+@keyframes heroZoom {
+    from {
+        transform: scale(1.08);
+    }
+
+    to {
+        transform: scale(1);
+    }
+}
+
+/* Soft gradient behind the text */
+
+.heroOverlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(248, 246, 242, 0.96) 0%,
+        rgba(248, 246, 242, 0.88) 32%,
+        rgba(248, 246, 242, 0.48) 52%,
+        rgba(248, 246, 242, 0.08) 75%,
+        transparent 100%
+    );
+    z-index: 1;
+}
+
+/* Text content */
+
+.heroContent {
+    position: relative;
+    z-index: 2;
+    width: 52%;
+    max-width: 620px;
+    margin-left: 7%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.2rem;
+}
+
+.heroEyebrow {
+    color: var(--accent-color);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.2s forwards;
+}
+
+.heroText {
+    color: #30251F;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1.08;
+    margin: 0;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.4s forwards;
+}
+
+.heroDescription {
+    color: #49382E;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    max-width: 480px;
+    margin: 0;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.6s forwards;
+}
+
+/* Text entrance animation */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Search bar */
+
+.heroSearch {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 520px;
+    min-height: 60px;
+    padding: 6px 7px 6px 18px;
+
+    background-color: white;
+    border: 1px solid #E8DED4;
+    border-radius: 7px;
+    box-shadow: 0 8px 22px rgba(48, 37, 31, 0.09);
+
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.8s forwards;
+
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.heroSearch:focus-within {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(236, 96, 15, 0.12);
+}
+
+.searchIcon {
+    color: #81736A;
+    flex-shrink: 0;
+}
+
+.searchInput {
+    flex: 1;
+    min-width: 0;
+    height: 45px;
+    padding: 0 12px;
+
+    border: none;
+    outline: none;
+    background: transparent;
+
+    color: #30251F;
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+
+.searchInput::placeholder {
+    color: #A69A90;
+}
+
+.searchButton {
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 12px 22px;
+
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+
+    transition:
+        background-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.searchButton:hover {
+    background-color: var(--bg-color);
+    transform: translateY(-2px);
+    border: 2px solid var(--accent-color);
+    color: var(--accent-color);
+}
+
+/* Popular searches */
+
+.popularSearches {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    color: #81736A;
+    font-size: 0.82rem;
+
+    opacity: 0;
+    animation: fadeUp 0.9s ease 1s forwards;
+}
+
+.popularSearches span:not(:first-child) {
+    color: #66564D;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.popularSearches span:not(:first-child):hover {
+    color: var(--accent-color);
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+    .Herocontainer {
+        height: 580px;
+    }
+
+    .Herocontainer::before {
+        background-position: 55% center;
+    }
+
+    .heroOverlay {
+        background: linear-gradient(
+            90deg,
+            rgba(248, 246, 242, 0.96) 0%,
+            rgba(248, 246, 242, 0.85) 45%,
+            rgba(248, 246, 242, 0.25) 80%
+        );
+    }
+
+    .heroContent {
+        width: 58%;
+        margin-left: 5%;
+    }
+
+    .heroText {
+        font-size: 3.5rem;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .Herocontainer {
+        min-height: 580px;
+        height: auto;
+    }
+
+    .Herocontainer::before {
+        background-position: 58% center;
+    }
+
+    .heroOverlay {
+        background: linear-gradient(
+            90deg,
+            rgba(248, 246, 242, 0.96) 0%,
+            rgba(248, 246, 242, 0.88) 65%,
+            rgba(248, 246, 242, 0.55) 100%
+        );
+    }
+
+    .heroContent {
+        width: 90%;
+        max-width: none;
+        margin: 0;
+        padding: 4rem 1.5rem;
+        gap: 1.1rem;
+    }
+
+    .heroText {
+        font-size: 2.8rem;
+    }
+
+    .heroDescription {
+        font-size: 0.95rem;
+        line-height: 1.7;
+    }
+
+    .heroSearch {
+        min-height: 54px;
+        padding-left: 12px;
+    }
+
+    .searchInput {
+        font-size: 0.82rem;
+        padding: 0 8px;
+    }
+
+    .searchButton {
+        padding: 11px 13px;
+        font-size: 0.8rem;
+    }
+
+    .popularSearches {
+        gap: 9px;
+        font-size: 0.75rem;
+    }
+}
+
+/* Smaller mobile screens */
+
+@media (max-width: 380px) {
+    .heroText {
+        font-size: 2.4rem;
+    }
+
+    .searchButton {
+        padding: 10px;
+    }
+
+    .searchInput {
+        font-size: 0.75rem;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .Herocontainer::before,
+    .heroEyebrow,
+    .heroText,
+    .heroDescription,
+    .heroSearch,
+    .popularSearches {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+
+    .searchButton,
+    .popularSearches span {
+        transition: none;
+    }
+}

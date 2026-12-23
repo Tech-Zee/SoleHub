@@ -1,0 +1,254 @@
+
+.contactContainer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 5rem;
+    width: 100%;
+    max-width: 1250px;
+    margin: 5rem auto;
+    padding: 2rem 3rem;
+}
+
+/* LEFT SIDE */
+
+.contactContent {
+    flex: 1;
+    max-width: 520px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.contactTitle {
+    color: var(--accent-color);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 1.2rem;
+}
+
+.contactSubtitle {
+    color: #30251F;
+    font-size: clamp(2rem, 3vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.25;
+    margin: 0 0 1.2rem;
+}
+
+.contactDescription {
+    color: #81736A;
+    font-size: 1rem;
+    line-height: 1.9;
+    margin: 0 0 2.5rem;
+}
+
+/* CONTACT DETAILS */
+
+.contactDetails {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    width: 100%;
+}
+
+.contactItem {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.2rem;
+}
+
+.contactIcon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    background-color: #F8EDE4;
+    color: var(--accent-color);
+    border-radius: 50%;
+}
+
+.contactText {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.contactText h3 {
+    color: #30251F;
+    font-size: 1.05rem;
+    font-weight: 650;
+    margin: 0;
+}
+
+.contactText p,
+.contactText a {
+    color: #81736A;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin: 0;
+    text-decoration: none;
+}
+
+.contactText a {
+    transition: color 0.3s ease;
+}
+
+.contactText a:hover {
+    color: var(--accent-color);
+}
+
+/* RIGHT SIDE: FORM CARD */
+
+.contactFormContainer {
+    flex: 1;
+    max-width: 570px;
+    padding: 2.5rem;
+    background-color: #FFFFFF;
+    border: 1px solid #EEE8E2;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(48, 37, 31, 0.06);
+}
+
+.contactFormContainer h2 {
+    color: #30251F;
+    font-size: 1.7rem;
+    margin: 0 0 0.7rem;
+}
+
+.formDescription {
+    color: #81736A;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin: 0 0 2rem;
+}
+
+/* FORM FIELDS */
+
+.contactForm {
+    display: flex;
+    flex-direction: column;
+    gap: 1.3rem;
+}
+
+.formGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.formGroup label {
+    color: #30251F;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.formGroup input,
+.formGroup textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.95rem 1rem;
+    border: 1px solid #E5DED7;
+    border-radius: 6px;
+    outline: none;
+    background-color: #FCFBF9;
+    color: #30251F;
+    font-family: inherit;
+    font-size: 0.9rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.formGroup input {
+    height: 50px;
+}
+
+.formGroup textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+.formGroup input::placeholder,
+.formGroup textarea::placeholder {
+    color: #B1A69E;
+}
+
+.formGroup input:focus,
+.formGroup textarea:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(236, 96, 15, 0.1);
+}
+
+/* SUBMIT BUTTON */
+
+.submitButton {
+    width: 100%;
+    padding: 1rem;
+    border: 1px solid var(--accent-color);
+    border-radius: 6px;
+    background-color: var(--accent-color);
+    color: white;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.submitButton:hover {
+    background-color: white;
+    color: var(--accent-color);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(236, 96, 15, 0.12);
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+    .contactContainer {
+        gap: 3rem;
+        padding: 2rem;
+    }
+
+    .contactFormContainer {
+        padding: 2rem;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+    .contactContainer {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 3rem;
+        margin: 3rem auto;
+        padding: 1.5rem;
+    }
+
+    .contactContent,
+    .contactFormContainer {
+        width: 100%;
+        max-width: none;
+        box-sizing: border-box;
+    }
+
+    .contactSubtitle {
+        font-size: 2rem;
+    }
+
+    .contactFormContainer {
+        padding: 1.5rem;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    .contactText a,
+    .formGroup input,
+    .formGroup textarea,
+    .submitButton {
+        transition: none;
+    }
+}
