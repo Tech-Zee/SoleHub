@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import SideBar from "../components/shop/SideBar";
+import SideBar from "../components/shop/sidebar";
 import ProductGrids from "../components/shop/productGrids";
 import { products } from "../components/shop/product";
 import styles from "./shop.module.css";
