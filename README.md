@@ -1,67 +1,120 @@
-# SoleHub — Step Into Confidence
+# 👟 SoleHub — Step Into Confidence
 
-SoleHub is a modern, responsive footwear e-commerce website designed to deliver a smooth and enjoyable shopping experience. It brings together a clean interface, product discovery, shopping cart management, and a streamlined checkout experience.
+A modern, responsive footwear e-commerce website built with React. SoleHub brings together style, comfort and simplicity to create an enjoyable online shoe-shopping experience.
 
-Built with React, SoleHub focuses on intuitive navigation, reusable components, and a polished shopping experience.
+**Live Demo:** [View SoleHub](https://sole-hub-beta.vercel.app/home)
 
-## Features
+**GitHub Repository:** [Tech-Zee/SoleHub](https://github.com/Tech-Zee/SoleHub)
 
-- **Home Page:** A welcoming landing page with promotional sections and featured collections.
-- **Shop:** Browse footwear products and explore the collection.
-- **Product Details:** View individual product information.
-- **Shopping Cart:** Add products, update quantities, and manage selected items.
-- **Wishlist:** Save favourite products and manage saved items.
-- **Checkout:** Review your order before completing the checkout demonstration.
-- **About:** Learn more about the SoleHub concept.
-- **Contact:** A dedicated contact page.
-- **FAQ:** An interactive frequently asked questions section.
-- **Responsive Design:** Layouts adapted for desktop, tablet, and mobile screens.
+---
 
-## Tech Stack
+## 📸 Screenshots
+
+### Homepage
+![SoleHub Homepage](./screenshots/homepage.png)
+
+### Shop
+![SoleHub Shop](./screenshots/shop.png)
+
+### Product Filtering
+![SoleHub Product Filters](./screenshots/product-filters.png)
+
+### Shopping Cart
+![SoleHub Cart](./screenshots/cart.png)
+
+### Checkout
+![SoleHub Checkout](./screenshots/checkout.png)
+
+### About Us
+![SoleHub About](./screenshots/about.png)
+
+### Wishlist
+![SoleHub Wishlist](./screenshots/wishlist.png)
+
+### Contact & FAQ
+![SoleHub Contact and FAQ](./screenshots/contact-faq.png)
+
+---
+
+## ✨ Features
+
+- **Responsive Design:** Optimised layouts for desktop, tablet and mobile devices.
+- **Product Catalogue:** Browse footwear collections across different categories.
+- **Product Filtering:** Filter products by category, price, rating, availability and curated collections.
+- **Shopping Cart:** Add products, manage quantities and review selected items.
+- **Wishlist:** Save favourite products for later.
+- **Checkout Interface:** A dedicated checkout experience.
+- **Search Interface:** Find footwear through the shop search.
+- **Multi-page Navigation:** Dedicated Home, Shop, About, Contact, FAQ, Cart, Wishlist and Checkout pages.
+- **Interactive UI:** Smooth animations, transitions and responsive navigation.
+
+## 🛠️ Tech Stack
 
 - React
 - JavaScript
 - Vite
 - CSS Modules
-- React Router
+- React Router DOM
 - Lucide React
 
-## Getting Started
+## 🚀 Getting Started
 
 To run SoleHub locally:
 
-1. Clone the repository:
+### 1. Clone the repository
 
-   ```bash
-   git clone [https://github.com/Tech-Zee/SoleHub]
-   ```
+```bash
+git clone https://github.com/Tech-Zee/SoleHub.git
+```
 
-2. Navigate into the project directory:
+### 2. Navigate into the project directory
 
-   ```bash
-   cd SoleHub
-   ```
+```bash
+cd SoleHub
+```
 
-3. Install dependencies:
+### 3. Install dependencies
 
-   ```bash
-   npm install
-   ```
+```bash
+npm install
+```
 
-4. Start the development server:
+### 4. Start the development server
 
-   ```bash
-   npm run dev
-   ```
+```bash
+npm run dev
+```
 
-5. Open the local URL provided by Vite in your browser.
+Open the local URL displayed in your terminal to view the website.
 
-## Project Status
+### 5. Build for production
 
-Completed — frontend portfolio project.
+```bash
+npm run build
+```
 
-**Note:** SoleHub is a frontend demonstration. Checkout, contact, and other interactions are illustrative and are not connected to a live payment gateway or backend service.
+## 📌 Project Status
 
-## Author
+Completed — SoleHub is a frontend e-commerce demonstration deployed on Vercel.
 
-Developed as a personal frontend development portfolio project.
+The project focuses on responsive UI development, reusable React components, client-side navigation and interactive shopping interfaces.
+
+**Note:** This project does not currently include a backend, database, payment gateway or live order-processing system.
+
+## 🔮 Future Improvements
+
+- Backend integration and user authentication.
+- Database integration for products and customer information.
+- Secure payment processing.
+- Functional order management.
+- Improved product search and sorting.
+
+## 👩‍💻 Author
+
+**Tech-Zee**
+
+GitHub: [@Tech-Zee](https://github.com/Tech-Zee)
+
+---
+
+*Built with curiosity, creativity and a love for frontend development. ❤️*
